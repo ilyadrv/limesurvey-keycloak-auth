@@ -27,7 +27,9 @@ For container deployments, nonempty environment variables override the correspon
 
 ## Existing accounts and permissions
 
-The plugin looks up the LimeSurvey account by Keycloak’s `preferred_username`. **If the account has the Use internal database authentication permission, the plugin rejects Keycloak login before updating the profile.** This applies even when Keycloak login is enabled for the initial administrator (UID 1). For accounts eligible for Keycloak login, reassigning an administrator’s username to another person in Keycloak can give that person the administrator’s account. This also applies when automatic creation is off. Reserve privileged usernames across local, LDAP, and Keycloak directories, restrict access to the Keycloak client, and revoke each available login method when offboarding.
+The plugin looks up the LimeSurvey account by Keycloak’s `preferred_username`. By default, the plugin rejects Keycloak login for accounts with **Use internal database authentication**. Enable **Allow Keycloak login for superadministrators other than UID 1** to let those superadministrators sign in even when they have this permission. UID 1 remains subject to the internal database authentication check and its separate initial administrator setting.
+
+For accounts eligible for Keycloak login, reassigning an administrator’s username to another person in Keycloak can give that person the administrator’s account. This also applies when automatic creation is off. Reserve privileged usernames across local, LDAP, and Keycloak directories, restrict access to the Keycloak client, and revoke each available login method when offboarding.
 
 - New accounts are created on first login by default and need a valid, unused email from Keycloak. Granting survey creation to new accounts is optional and starts off.
 - When an existing account signs in through Keycloak, the plugin updates the name and email if supplied. UID 1 keeps its existing email address.

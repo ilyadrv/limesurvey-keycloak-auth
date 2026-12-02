@@ -24,6 +24,11 @@ final class KeycloakAuth extends AuthPluginBase
         'is_default' => ['type' => 'checkbox', 'label' => 'Preselect this method on the login form'],
         'autocreate' => ['type' => 'checkbox', 'label' => 'Create accounts on first login', 'default' => '1'],
         'survey_creation' => ['type' => 'checkbox', 'label' => 'Allow new accounts to create surveys'],
+        'allow_superadmins' => [
+            'type' => 'checkbox',
+            'label' => 'Allow Keycloak login for superadministrators other than UID 1',
+            'default' => '0',
+        ],
         'allow_initial_admin' => ['type' => 'checkbox', 'label' => 'Allow Keycloak login for the initial admin (UID 1)'],
     ];
 
@@ -204,7 +209,12 @@ final class KeycloakAuth extends AuthPluginBase
             $user = $this->createAccount($username, $name, $email);
         } else {
             $initialAdmin = (int) $user->uid === 1;
-            if (!$user->canLogin() || $user->getHaveDbAuthentication() || ($initialAdmin && !$this->get('allow_initial_admin'))) {
+            if (!$user->canLogin() || ($initialAdmin && !$this->get('allow_initial_admin'))) {
+                $this->setAuthFailure(self::ERROR_AUTH_METHOD_INVALID);
+                return;
+            }
+            if ($user->getHaveDbAuthentication()
+                && ($initialAdmin || !$this->get('allow_superadmins') || !$user->getIsSuperAdmin())) {
                 $this->setAuthFailure(self::ERROR_AUTH_METHOD_INVALID);
                 return;
             }
