@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<config>
+    <metadata>
+        <name>KeycloakAuth</name>
+        <type>plugin</type>
+        <author>Illia Derevianko</author>
+        <authorUrl>https://github.com/ilyadrv/limesurvey-keycloak-auth</authorUrl>
+        <creationDate>2026-12-01</creationDate>
+        <lastUpdate>2026-12-02</lastUpdate>
+        <version>1.0.0</version>
+        <license>GPL-2.0-or-later</license>
+        <description>Keycloak Authentication for LimeSurvey</description>
+    </metadata>
+    <compatibility>
+        <version>7.0</version>
+    </compatibility>
+    <updaters disabled="disabled"/>
+</config>

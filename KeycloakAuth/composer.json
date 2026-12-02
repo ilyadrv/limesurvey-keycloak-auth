@@ -1,0 +1,17 @@
+{
+    "name": "ilyadrv/limesurvey-keycloak-auth",
+    "description": "Keycloak Authentication for LimeSurvey",
+    "type": "project",
+    "license": "GPL-2.0-or-later",
+    "require": {
+        "php": "^8.1",
+        "jumbojett/openid-connect-php": "^1.0.2"
+    },
+    "autoload": {
+        "psr-4": { "KeycloakAuth\\": "src/" }
+    },
+    "config": {
+        "platform": { "php": "8.1.0" },
+        "prepend-autoloader": false
+    }
+}
